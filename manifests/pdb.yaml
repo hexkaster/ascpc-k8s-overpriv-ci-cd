@@ -1,0 +1,13 @@
+apiVersion: policy/v1
+kind: PodDisruptionBudget
+metadata:
+  name: hexkaster-workflow
+  labels:
+    app.kubernetes.io/name: hexkaster-workflow
+    app.kubernetes.io/part-of: hexkaster-workflow-project
+    kubernetes.azure.com/generator: devhub
+spec:
+  maxUnavailable: 1
+  selector:
+    matchLabels:
+      app: hexkaster-workflow
